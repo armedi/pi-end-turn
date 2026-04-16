@@ -1,0 +1,28 @@
+{
+  "name": "pi-end-turn",
+  "version": "1.0.0",
+  "description": "Pi extension for ending the agent's turn using tool",
+  "keywords": [
+    "pi-package",
+    "pi-extension"
+  ],
+  "peerDependencies": {
+    "@mariozechner/pi-ai": "*",
+    "@mariozechner/pi-coding-agent": "*",
+    "@mariozechner/pi-tui": "*",
+    "@sinclair/typebox": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/armedi/pi-end-turn.git"
+  },
+  "bugs": {
+    "url": "https://github.com/armedi/pi-end-turn/issues"
+  },
+  "homepage": "https://github.com/armedi/pi-end-turn#readme"
+}
