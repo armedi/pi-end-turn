@@ -2,7 +2,7 @@
 
 A tiny [pi](https://github.com/mariozechner/pi-coding-agent) package that adds an `end_turn` tool.
 
-The tool gives the agent a dedicated way to finish its turn, provide the final user-facing markdown reply, and hand control back to the user.
+If your billing is per-message (rather than per-token), you can reduce costs by using the `end_turn` tool for the model's final reply. Have the model call `end_turn` as its last action and place the final user-facing markdown in the tool's `text` parameter; the user can then reply with the next prompt as a tool response instead of sending another user message, which would incur an additional charge.
 
 ## What it does
 
