@@ -1,15 +1,15 @@
 {
   "name": "pi-end-turn",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Pi extension for ending the agent's turn using tool",
   "keywords": [
     "pi-package",
     "pi-extension"
   ],
   "peerDependencies": {
-    "@mariozechner/pi-ai": "*",
-    "@mariozechner/pi-coding-agent": "*",
-    "@mariozechner/pi-tui": "*",
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
     "@sinclair/typebox": "*"
   },
   "pi": {

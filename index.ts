@@ -7,7 +7,7 @@
 import {
   getMarkdownTheme,
   type ExtensionAPI,
-} from "@mariozechner/pi-coding-agent";
+} from "@earendil-works/pi-coding-agent";
 import {
   Editor,
   type EditorTheme,
@@ -15,16 +15,8 @@ import {
   matchesKey,
   Text,
   Markdown,
-} from "@mariozechner/pi-tui";
+} from "@earendil-works/pi-tui";
 import { Type } from "@sinclair/typebox";
-
-interface SessionMessageEntryLike {
-  type: "message";
-  message: {
-    role: string;
-    content?: unknown;
-  };
-}
 
 interface ToolResult {
   prompt: string;
