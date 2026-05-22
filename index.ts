@@ -53,72 +53,78 @@ Use this tool to provide the final user-facing markdown reply in \`text\`.`,
         };
       }
 
-      const result = await ctx.ui.custom<ToolResult>(
-        (tui, theme, _kb, done) => {
-          const editorTheme: EditorTheme = {
-            borderColor: (s) => theme.fg("accent", s),
-            selectList: {
-              selectedPrefix: (t) => theme.fg("accent", t),
-              selectedText: (t) => theme.fg("accent", t),
-              description: (t) => theme.fg("muted", t),
-              scrollInfo: (t) => theme.fg("dim", t),
-              noMatch: (t) => theme.fg("warning", t),
-            },
-          };
-          const editor = new Editor(tui, editorTheme);
-          let cachedLines: string[] | undefined;
+      ctx.ui.setStatus("end_turn", ctx.ui.theme.fg("warning", "⏸︎ agent end_turn, waiting for user input..."));
 
-          function refresh() {
-            cachedLines = undefined;
-            tui.requestRender();
-          }
+      let result: ToolResult;
+      try {
+        result = await ctx.ui.custom<ToolResult>(
+          (tui, theme, _kb, done) => {
+            const editorTheme: EditorTheme = {
+              borderColor: (s) => theme.fg("accent", s),
+              selectList: {
+                selectedPrefix: (t) => theme.fg("accent", t),
+                selectedText: (t) => theme.fg("accent", t),
+                description: (t) => theme.fg("muted", t),
+                scrollInfo: (t) => theme.fg("dim", t),
+                noMatch: (t) => theme.fg("warning", t),
+              },
+            };
+            const editor = new Editor(tui, editorTheme);
+            let cachedLines: string[] | undefined;
 
-          function submit(prompt: string) {
-            done({ prompt: prompt.trim(), cancelled: false });
-          }
-
-          editor.onSubmit = (value) => {
-            submit(value);
-          };
-
-          function handleInput(data: string) {
-            if (matchesKey(data, Key.shift(Key.enter))) {
-              return;
-            }
-
-            if (matchesKey(data, Key.escape)) {
-              done({ prompt: "", cancelled: true });
-              return;
-            }
-
-            editor.handleInput(data);
-            refresh();
-          }
-
-          function render(width: number): string[] {
-            if (cachedLines) {
-              return cachedLines;
-            }
-
-            const lines: string[] = [];
-            for (const line of editor.render(width)) {
-              lines.push(line);
-            }
-            lines.push(theme.fg("dim", "end_turn"));
-
-            cachedLines = lines;
-            return lines;
-          }
-
-          return {
-            render,
-            invalidate: () => {
+            function refresh() {
               cachedLines = undefined;
-            },
-            handleInput,
-          };
-        },
-      );
+              tui.requestRender();
+            }
+
+            function submit(prompt: string) {
+              done({ prompt: prompt.trim(), cancelled: false });
+            }
+
+            editor.onSubmit = (value) => {
+              submit(value);
+            };
+
+            function handleInput(data: string) {
+              if (matchesKey(data, Key.shift(Key.enter))) {
+                return;
+              }
+
+              if (matchesKey(data, Key.escape)) {
+                done({ prompt: "", cancelled: true });
+                return;
+              }
+
+              editor.handleInput(data);
+              refresh();
+            }
+
+            function render(width: number): string[] {
+              if (cachedLines) {
+                return cachedLines;
+              }
+
+              const lines: string[] = [];
+              for (const line of editor.render(width)) {
+                lines.push(line);
+              }
+
+              cachedLines = lines;
+              return lines;
+            }
+
+            return {
+              render,
+              invalidate: () => {
+                cachedLines = undefined;
+              },
+              handleInput,
+            };
+          },
+        );
+      } finally {
+        ctx.ui.setStatus("end_turn", undefined);
+      }
 
       if (result.cancelled) {
         return {
